@@ -1,0 +1,152 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animated Heart — I Love You</title>
+  <style>
+    :root{
+      --bg:#0f0723;
+      --heart1:#ff3860;
+      --heart2:#ff6b9f;
+      --text:#ffeef6;
+      --accent:#ffd6e0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: radial-gradient(circle at 20% 10%, #2b1237 0%, var(--bg) 40%);
+      display:grid;
+      place-items:center;
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+      overflow:hidden;
+    }.stage{
+  text-align:center;
+  padding:28px;
+  border-radius:18px;
+  backdrop-filter: blur(6px) saturate(120%);
+  position:relative;
+  z-index:1;
+}
+
+.heart-wrap{ width:220px; height:220px; margin:0 auto 18px auto; position:relative; filter:drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
+svg.heart{ width:100%; height:100%; overflow:visible; transform-origin:center; animation: float 3.8s ease-in-out infinite; }
+.beat{ animation:beat 1000ms infinite cubic-bezier(.2,.9,.3,1); transform-origin:50% 50%; }
+.heart-bg{ fill:url(#g1); filter: drop-shadow(0 8px 30px rgba(255,90,120,0.18)); }
+.heart-stroke{ fill:none; stroke:rgba(255,255,255,0.18); stroke-width:6; }
+
+@keyframes beat{0%{transform:scale(1);}25%{transform:scale(1.06);}40%{transform:scale(0.98);}60%{transform:scale(1.03);}100%{transform:scale(1);}}
+@keyframes float{0%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-10px) rotate(1deg);}100%{transform:translateY(0) rotate(-1deg);}}
+
+.halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:260px;height:260px;border-radius:999px;pointer-events:none;filter:blur(24px);opacity:0.85;background:radial-gradient(closest-side,rgba(255,105,135,0.18),rgba(255,105,135,0.04));mix-blend-mode:screen;}
+
+.message{font-size:28px;letter-spacing:1px;margin-top:6px;min-height:36px;}
+.typing{display:inline-block;border-right:2px solid rgba(255,230,240,0.9);padding-right:6px;white-space:nowrap;overflow:hidden;}
+.sparkle{margin-top:10px;font-size:13px;color:var(--accent);opacity:0.9;}
+
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.8);background:rgba(20,0,30,0.95);color:#fff;padding:20px 26px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,0.6);max-width:280px;text-align:center;opacity:0;pointer-events:none;transition:opacity 0.5s,transform 0.5s;z-index:99;font-size:15px;line-height:1.4em;}
+.popup.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+
+.fun-btn{margin-top:18px;padding:10px 18px;font-size:15px;border:none;border-radius:20px;background:#ff6b9f;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);transition:transform .2s;}
+.fun-btn:hover{transform:scale(1.05);}
+
+.cat{position:fixed;top:-100px;width:80px;pointer-events:none;z-index:0;}
+
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:100;}
+.modal.show{opacity:1;pointer-events:auto;}
+.modal-box{background:#2b1237;color:#fff;padding:24px;border-radius:16px;max-width:300px;text-align:center;}
+.choice-btn{margin:10px;padding:8px 14px;border:none;border-radius:12px;background:#ff5a83;color:#fff;cursor:pointer;}
+
+.floating-heart{position:fixed;bottom:40px;left:50%;font-size:24px;animation:floatUp 2s forwards ease-in;}
+@keyframes floatUp{0%{opacity:1;transform:translate(-50%,0);}100%{opacity:0;transform:translate(-50%,-200px);}}
+
+@media(max-width:420px){.heart-wrap{width:160px;height:160px}.message{font-size:20px}}
+
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="heart-wrap">
+      <div class="halo"></div>
+      <svg class="heart" viewBox="0 0 32 29.6">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0%" stop-color="#ff5a83" />
+            <stop offset="100%" stop-color="#ff8fb3" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(0 1)">
+          <path class="heart-bg beat" d="M23.6 0c-2.7 0-5 1.6-6.1 3.9C16.4 1.6 14.1 0 11.4 0 6.3 0 2.6 3.9 2.6 8.7c0 9.5 12.1 14.5 13 14.9.3.1.6.1.9 0 .9-.4 13-5.4 13-14.9C29.4 3.9 25.7 0 20.6 0z" />
+          <path class="heart-stroke" d="M23.6 0c-2.7 0-5 1.6-6.1 3.9C16.4 1.6 14.1 0 11.4 0 6.3 0 2.6 3.9 2.6 8.7c0 9.5 12.1 14.5 13 14.9.3.1.6.1.9 0 .9-.4 13-5.4 13-14.9C29.4 3.9 25.7 0 20.6 0z" />
+        </g>
+      </svg>
+    </div>
+    <div class="message"><span id="typed" class="typing"></span></div>
+    <div class="sparkle">✨ just for you</div>
+    <button class="fun-btn" onclick="showCatGif()">🐱 Show Fun Thing</button>
+    <button class="fun-btn" onclick="askLove()">❤️ Kamu sayang aku kann?</button>
+  </div>  <div id="popup" class="popup"></div>  <div id="modal" class="modal">
+    <div class="modal-box">
+      <p>Kamu sayang aku kann? 💕</p>
+      <button class="choice-btn" onclick="loveAnswer()">Iya</button>
+      <button class="choice-btn" onclick="loveAnswer()">Iya banget</button>
+    </div>
+  </div>  <!-- Background music -->  <audio id="bgmusic" loop>
+    <source src="iris.mp3" type="audio/mpeg">
+  </audio>  <!-- Meow sound -->  <audio id="meowsound">
+    <source src="meow.mp3" type="audio/mpeg">
+  </audio>  <script>
+    const text = 'I love you';
+    const el = document.getElementById('typed');
+    let i = 0;
+    function typeNext(){
+      if(i <= text.length){ el.textContent = text.slice(0,i); i++; setTimeout(typeNext,100);} else { el.style.borderRight='none'; }
+    }
+    setTimeout(typeNext,600);
+
+    const messages=["sayang maaf kalo aku bikin kamu kesel terus","maaf kalo aku cuma bisa bikinin kamu kek ginii","aku effortt buat ini dari kemarin pas sakit hehehehehhehe"];
+    const popup=document.getElementById('popup'); let p=0;
+    function showPopup(){if(p<messages.length){popup.textContent=messages[p];popup.classList.add('show');setTimeout(()=>{popup.classList.remove('show');p++;setTimeout(showPopup,600);},3500);}}
+    setTimeout(showPopup,4000);
+
+    function showCatGif(){
+      for(let i=0;i<5;i++){
+        let cat=document.createElement('img');
+        cat.src='cat.gif'; // replace with direct gif URL if hosted online
+        cat.className='cat';
+        cat.style.left=Math.random()*100+'vw';
+        document.body.appendChild(cat);
+
+        // play meow
+        const meow = document.getElementById("meowsound");
+        meow.currentTime = 0;
+        meow.play();
+
+        let duration=8000+Math.random()*4000;
+        cat.animate([{top:'-100px'},{top:'110%'}],{duration:duration,iterations:1,easing:'linear'})
+          .onfinish=()=>cat.remove();
+      }
+    }
+
+    function askLove(){document.getElementById('modal').classList.add('show');}
+    function loveAnswer(){
+      document.getElementById('modal').classList.remove('show');
+      let heart=document.createElement('div');
+      heart.className='floating-heart';
+      heart.textContent='💖';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),2000);
+    }
+
+    // enable background music after first interaction
+    document.addEventListener("click", () => {
+      const music = document.getElementById("bgmusic");
+      if (music.paused) {
+        music.play().catch(err => console.log("Autoplay blocked:", err));
+      }
+    }, { once: true });
+  </script></body>
+</html>
